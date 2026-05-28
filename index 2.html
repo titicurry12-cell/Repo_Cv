@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Tidiane Barry | Portfolio</title>
+    
+    <!-- Lien vers la feuille de style CSS -->
+    <link rel="stylesheet" href="style 2.css">
+    
+    <!-- Importation de Three.js depuis un CDN pour les animations 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    
+    <!-- ==================== CURSEUR PERSONNALISÉ ==================== -->
+    <!-- Deux divs : le point central et le cercle qui le suit -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- ==================== CANVAS 3D EN ARRIÈRE-PLAN ==================== -->
+    <!-- Three.js va dessiner ici un arrière-plan animé (particules, formes...) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <!-- Une barre de navigation fixe en haut, transparente avec effet de flou -->
+    <header id="header">
+        <nav class="navbar">
+            <!-- Logo : ton nom, cliquer dessus ramène en haut de la page -->
+            <a href="#home" class="logo">MTB</a>
+            
+            <!-- Liens de navigation : chaque lien pointe vers une section -->
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-item">Accueil</a></li>
+                <li><a href="#about" class="nav-item">À propos</a></li>
+                <li><a href="#projects" class="nav-item">Projets</a></li>
+                <li><a href="#skills" class="nav-item">Compétences</a></li>
+                <li><a href="#experience" class="nav-item">Expérience</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+            
+            <!-- Bouton hamburger pour mobile (trois petites barres) -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== SECTION HERO / ACCUEIL ==================== -->
+    <!-- C'est la première chose qu'on voit en arrivant sur le site -->
+    <section id="home" class="hero">
+        <!-- Conteneur pour le texte d'accroche -->
+        <div class="hero-content">
+            <!-- Petit badge qui apparaît avec une animation -->
+            <span class="badge">Disponible pour des projets</span>
+            
+            <!-- Ton nom en très gros -->
+            <h1 class="hero-title">
+                Mohamed Tidiane <span class="gradient-text">Barry</span>
+            </h1>
+            
+            <!-- Un sous-titre animé avec effet de machine à écrire (fait en JS) -->
+            <h2 class="hero-subtitle">
+                <span id="typewriter"></span><span class="cursor-blink">|</span>
+            </h2>
+            
+            <!-- Petite description qui donne envie d'en savoir plus -->
+            <p class="hero-description">
+                Étudiant en 3ᵉ année de Génie Informatique & Gestionnaire de Stock chez Sodefa.<br>
+                Je conçois des expériences web modernes, performantes et animées.
+            </p>
+            
+            <!-- Deux boutons d'action -->
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+                <a href="#contact" class="btn btn-outline">Me contacter</a>
+            </div>
+        </div>
+        
+        <!-- Indicateur de scroll vers le bas (petite flèche animée) -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION À PROPOS ==================== -->
+    <section id="about" class="about section-padding">
+        <!-- Titre de section avec un petit label au-dessus -->
+        <div class="section-header">
+            <span class="section-label">Qui suis-je ?</span>
+            <h2 class="section-title">À propos de moi</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <!-- Contenu en deux colonnes : image à gauche, texte à droite -->
+        <div class="about-container">
+            <!-- Colonne de gauche : cadre pour ta photo -->
+            <div class="about-image-wrapper">
+                <div class="about-image-frame">
+                    <!-- 
+                        REMPLACE le src par le chemin de TA photo.
+                        Moi j'ai mis un placeholder (image de démonstration).
+                        Dimensions idéales : 400x400 pixels minimum.
+                    -->
+                    <img src="tidiane.jpg" alt="Mohamed Tidiane Barry" class="about-image">
+                    
+                    <!-- Effet de bordure animée autour de la photo -->
+                    <div class="image-border-effect"></div>
+                </div>
+                
+                <!-- Petits badges flottants autour de la photo (décoratifs) -->
+                <div class="floating-badge badge-1">💻 Dev</div>
+                <div class="floating-badge badge-2">📦 Logistique</div>
+                <div class="floating-badge badge-3">🎓 Étudiant</div>
+            </div>
+            
+            <!-- Colonne de droite : texte de présentation -->
+            <div class="about-content">
+                <h3>Développeur passionné & gestionnaire rigoureux</h3>
+                <p>
+                    Je suis <strong>Mohamed Tidiane Barry</strong>, étudiant en troisième année de Génie Informatique. 
+                    Ma passion pour la technologie m'a conduit à maîtriser plusieurs langages de programmation 
+                    et à créer des projets web innovants.
+                </p>
+                <p>
+                    En parallèle de mes études, j'occupe le poste de <strong>Gestionnaire de Stock chez Sodefa</strong>, 
+                    une entreprise guinéenne spécialisée dans la distribution de produits alimentaires et d'entretien. 
+                    Cette double casquette m'a appris à allier <strong>créativité technique</strong> et 
+                    <strong>rigueur organisationnelle</strong> — deux qualités que j'applique dans chaque projet.
+                </p>
+                
+                <!-- Quelques chiffres clés mis en avant -->
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">Années d'études</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Langages maîtrisés</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Projets réalisés</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION PROJETS ==================== -->
+    <section id="projects" class="projects section-padding">
+        <div class="section-header">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Mes projets récents</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <!-- 
+            Grille de projets.
+            Chaque projet est dans une "carte" avec image, titre, description, technos et liens.
+            J'ai rempli les blocs avec des projets cohérents avec ton profil.
+            TU PEUX MODIFIER : titre, description, image, technos, liens GitHub/démo.
+        -->
+        <div class="projects-grid">
+            
+            <!-- PROJET 1 : Application de Gestion de Stock -->
+            <div class="project-card" data-category="python">
+                <div class="project-image-wrapper">
+                    <!-- 
+                        REMPLACE le src par ta propre capture d'écran.
+                        Idéalement 600x400 pixels.
+                    -->
+                    <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&h=400&fit=crop" alt="Application Gestion de Stock" class="project-image">
+                    <div class="project-overlay">
+                        <a href="#" class="project-link-btn">Voir le projet</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <!-- Les tags de technologies utilisées -->
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Tkinter</span>
+                    </div>
+                    <h3 class="project-title">Application de Gestion de Stock</h3>
+                    <p class="project-description">
+                        Application desktop développée en Python avec interface graphique Tkinter. 
+                        Permet de suivre les entrées/sorties de stock, générer des rapports et gérer 
+                        les fournisseurs. Inspirée par mon expérience chez Sodefa.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="link-github">GitHub</a>
+                        <a href="#" class="link-demo">Démo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROJET 2 : Site E-commerce -->
+            <div class="project-card" data-category="web">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop" alt="Site E-commerce" class="project-image">
+                    <div class="project-overlay">
+                        <a href="#" class="project-link-btn">Voir le projet</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                    <h3 class="project-title">Site E-commerce Reactif</h3>
+                    <p class="project-description">
+                        Site e-commerce entièrement responsive avec panier dynamique, filtres de produits 
+                        et animations fluides. Design moderne avec mode sombre intégré.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="link-github">GitHub</a>
+                        <a href="#" class="link-demo">Démo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROJET 3 : Dashboard Administratif -->
+            <div class="project-card" data-category="web">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Dashboard Admin" class="project-image">
+                    <div class="project-overlay">
+                        <a href="#" class="project-link-btn">Voir le projet</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Chart.js</span>
+                        <span class="tag">CSS Grid</span>
+                    </div>
+                    <h3 class="project-title">Dashboard Administratif</h3>
+                    <p class="project-description">
+                        Tableau de bord interactif avec graphiques dynamiques (Chart.js), 
+                        statistiques en temps réel et interface d'administration modulaire. 
+                        Idéal pour le suivi de performances.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="link-github">GitHub</a>
+                        <a href="#" class="link-demo">Démo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROJET 4 : Algorithme de Tri en C -->
+            <div class="project-card" data-category="c">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910auj7?w=600&h=400&fit=crop" alt="Visualisateur d'algorithmes" class="project-image">
+                    <div class="project-overlay">
+                        <a href="#" class="project-link-btn">Voir le projet</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">C</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">Algorithmique</span>
+                    </div>
+                    <h3 class="project-title">Visualisateur d'Algorithmes de Tri</h3>
+                    <p class="project-description">
+                        Programme en C/C++ qui visualise en console le fonctionnement des algorithmes 
+                        de tri (QuickSort, MergeSort, BubbleSort). Comparaison des performances 
+                        et affichage pas à pas.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="link-github">GitHub</a>
+                        <a href="#" class="link-demo">Démo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROJET 5 : Portfolio 3D -->
+            <div class="project-card" data-category="web">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop" alt="Portfolio 3D" class="project-image">
+                    <div class="project-overlay">
+                        <a href="#" class="project-link-btn">Voir le projet</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">Three.js</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">WebGL</span>
+                    </div>
+                    <h3 class="project-title">Portfolio 3D Interactif</h3>
+                    <p class="project-description">
+                        Site portfolio avec scène 3D interactive réalisée avec Three.js. 
+                        Navigation dans un environnement spatial, objets cliquables et 
+                        animations au scroll synchronisées avec la 3D.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="link-github">GitHub</a>
+                        <a href="#" class="link-demo">Démo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROJET 6 : Système de Réservation -->
+            <div class="project-card" data-category="sql">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Système Réservation" class="project-image">
+                    <div class="project-overlay">
+                        <a href="#" class="project-link-btn">Voir le projet</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
+                    </div>
+                    <h3 class="project-title">Système de Réservation</h3>
+                    <p class="project-description">
+                        Application web de réservation avec base de données SQL, interface Flask, 
+                        gestion des créneaux, conflits de dates et authentification utilisateurs.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="link-github">GitHub</a>
+                        <a href="#" class="link-demo">Démo</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ==================== SECTION COMPÉTENCES ==================== -->
+    <section id="skills" class="skills section-padding">
+        <div class="section-header">
+            <span class="section-label">Tech Stack</span>
+            <h2 class="section-title">Mes compétences</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <!-- 
+            Grille de barres de progression animées.
+            Chaque compétence a un nom et un pourcentage (que je définis ici, mais tu peux ajuster).
+        -->
+        <div class="skills-grid">
+            
+            <!-- Compétence : HTML -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="skill-icon">
+                    <span class="skill-name">HTML5</span>
+                    <span class="skill-percent">95%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="95" style="--progress-color: #E34F26;"></div>
+                </div>
+            </div>
+            
+            <!-- Compétence : CSS -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="skill-icon">
+                    <span class="skill-name">CSS3</span>
+                    <span class="skill-percent">90%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="90" style="--progress-color: #1572B6;"></div>
+                </div>
+            </div>
+            
+            <!-- Compétence : JavaScript -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-icon">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="85" style="--progress-color: #F7DF1E;"></div>
+                </div>
+            </div>
+            
+            <!-- Compétence : Python -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="skill-icon">
+                    <span class="skill-name">Python</span>
+                    <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="80" style="--progress-color: #3776AB;"></div>
+                </div>
+            </div>
+            
+            <!-- Compétence : C -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" class="skill-icon">
+                    <span class="skill-name">C</span>
+                    <span class="skill-percent">75%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="75" style="--progress-color: #A8B9CC;"></div>
+                </div>
+            </div>
+            
+            <!-- Compétence : C++ -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" class="skill-icon">
+                    <span class="skill-name">C++</span>
+                    <span class="skill-percent">70%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="70" style="--progress-color: #00599C;"></div>
+                </div>
+            </div>
+            
+            <!-- Compétence : SQL -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" class="skill-icon">
+                    <span class="skill-name">SQL</span>
+                    <span class="skill-percent">82%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="82" style="--progress-color: #4479A1;"></div>
+                </div>
+            </div>
+            
+            <!-- Compétence : Git -->
+            <div class="skill-item">
+                <div class="skill-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="skill-icon">
+                    <span class="skill-name">Git & GitHub</span>
+                    <span class="skill-percent">78%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="78" style="--progress-color: #F05032;"></div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ==================== SECTION EXPÉRIENCE ==================== -->
+    <section id="experience" class="experience section-padding">
+        <div class="section-header">
+            <span class="section-label">Parcours</span>
+            <h2 class="section-title">Mon expérience</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <!-- Timeline verticale avec les expériences -->
+        <div class="timeline">
+            
+            <!-- Expérience 1 : Sodefa -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2024 - Aujourd'hui</div>
+                <div class="timeline-content">
+                    <div class="timeline-company">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" alt="Sodefa" class="company-logo">
+                        <span>Sodefa Guinée</span>
+                    </div>
+                    <h3>Gestionnaire de Stock</h3>
+                    <p>
+                        Gestion des stocks de produits alimentaires et d'entretien. Suivi des entrées/sorties, 
+                        optimisation des inventaires, coordination avec les fournisseurs et reporting 
+                        hebdomadaire. Utilisation d'outils informatiques pour le suivi en temps réel.
+                    </p>
+                    <div class="timeline-tags">
+                        <span>Gestion</span>
+                        <span>Logistique</span>
+                        <span>Reporting</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Expérience 2 : Projets universitaires -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2022 - 2024</div>
+                <div class="timeline-content">
+                    <div class="timeline-company">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" alt="Université" class="company-logo">
+                        <span>Université</span>
+                    </div>
+                    <h3>Projets Académiques en Génie Informatique</h3>
+                    <p>
+                        Réalisation de multiples projets : application de gestion de stock, site e-commerce, 
+                        dashboard administratif, algorithmes de tri optimisés. Travail en équipe et 
+                        présentation des résultats devant jury.
+                    </p>
+                    <div class="timeline-tags">
+                        <span>Dev Web</span>
+                        <span>Algorithmique</span>
+                        <span>Bases de données</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Expérience 3 : Début des études -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2021</div>
+                <div class="timeline-content">
+                    <div class="timeline-company">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" alt="Début" class="company-logo">
+                        <span>Début du parcours</span>
+                    </div>
+                    <h3>Début des études en Génie Informatique</h3>
+                    <p>
+                        Découverte de la programmation avec le langage C, premiers algorithmes, 
+                        premières pages HTML/CSS. Passion immédiate pour le développement logiciel 
+                        et les technologies web.
+                    </p>
+                    <div class="timeline-tags">
+                        <span>Initiation</span>
+                        <span>C</span>
+                        <span>HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ==================== SECTION CONTACT ==================== -->
+    <section id="contact" class="contact section-padding">
+        <div class="section-header">
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">Travaillons ensemble</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <!-- 
+            Formulaire de contact.
+            TU DOIS REMPLIR les champs action/méthode si tu veux qu'il fonctionne.
+            Pour l'instant il est en démonstration (ne fait que s'afficher).
+        -->
+        <div class="contact-container">
+            <form id="contactForm" class="contact-form">
+                <!-- Groupe : Nom et Prénom côte à côte -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">Prénom</label>
+                        <!-- Remplis value avec ton prénom si tu veux le pré-remplir -->
+                        <input type="text" id="firstName" placeholder="Ton prénom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Nom</label>
+                        <!-- Remplis value avec ton nom si tu veux le pré-remplir -->
+                        <input type="text" id="lastName" placeholder="Ton nom" required>
+                    </div>
+                </div>
+                
+                <!-- Groupe : Email -->
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="tonmail@.com" required>
+                </div>
+                
+                <!-- Groupe : Sujet -->
+                <div class="form-group">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" placeholder="Sujet de ton message">
+                </div>
+                
+                <!-- Groupe : Message -->
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="6" placeholder="Écris ton message ici..." required></textarea>
+                </div>
+                
+                <!-- Bouton d'envoi -->
+                <button type="submit" class="btn btn-primary submit-btn">
+                    <span>Envoyer le message</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+            
+            <!-- Infos de contact alternatives (email, téléphone, localisation) -->
+            <div class="contact-info">
+                <h3>Mes coordonnées</h3>
+                <p>N'hésite pas à me contacter pour toute opportunité ou collaboration.</p>
+                
+                <div class="info-item">
+                    <div class="info-icon">📧</div>
+                    <div class="info-text">
+                        <span>Email</span>
+                        <!-- REMETS TON VRAI EMAIL ICI -->
+                        <a href="mailtotiticurry12@gmail.com">Envoyez</a>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">📱</div>
+                    <div class="info-text">
+                        <span>Téléphone</span>
+                        <!-- REMETS TON VRAI NUMÉRO ICI -->
+                        <a href="tel:+224XXXXXXXXX">+224 611 04 70 28</a>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <span>Localisation</span>
+                        <span>Conakry, Guinée</span>
+                    </div>
+                </div>
+                
+                <!-- Liens réseaux sociaux -->
+                <div class="social-links">
+                    <a href="#" class="social-link" title="GitHub">GH</a>
+                    <a href="#" class="social-link" title="LinkedIn">LN</a>
+                    <a href="#" class="social-link" title="Twitter">TW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Mohamed Tidiane Barry. Tous droits réservés.</p>
+            <p class="footer-sub">Construit avec HTML, CSS, JavaScript & Three.js</p>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT JAVASCRIPT ==================== -->
+    <!-- On charge le fichier JS à la fin pour que le DOM soit prêt -->
+    <script src="script 2.js"></script>
+</body>
+</html>
